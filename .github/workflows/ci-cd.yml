@@ -52,7 +52,7 @@ jobs:
           bytes=$(docker image inspect mnist-ci:local --format '{{.Size}}')
           echo "Docker image size reported by image inspect: $bytes bytes"
           test "$bytes" -lt 1000000000
-          docker run -d --name mnist-ci --cpus=4 --memory=16g -p 127.0.0.1:18080:8080 mnist-ci:local
+          docker run -d --name mnist-ci --cpus=2 --memory=4g -p 127.0.0.1:18080:8080 mnist-ci:local
           trap 'docker logs mnist-ci; docker rm -f mnist-ci' EXIT
           TEST_BASE_URL=http://127.0.0.1:18080 TEST_MODEL_VERSION="$VERSION" python -m unittest discover -s tests -p test_http.py -v
 
@@ -69,6 +69,9 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.14.5'
       - name: Prepare release identifiers and check tags
         id: release
         env:
@@ -115,3 +118,29 @@ jobs:
           IMAGE: ${{ steps.release.outputs.image }}
           DIGEST: ${{ steps.build.outputs.digest }}
         run: echo "Published $IMAGE@$DIGEST" >> "$GITHUB_STEP_SUMMARY"
+      - name: Inspect remote image index and compressed layer sizes
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: python3 scripts/inspect_registry.py
+      - name: Pull published image and test real HTTP service
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r requirements-runtime.txt
+          docker pull --platform linux/amd64 "$IMAGE@$DIGEST"
+          docker run -d --name mnist-ghcr --cpus=2 --memory=4g -p 127.0.0.1:18080:8080 "$IMAGE@$DIGEST"
+          trap 'docker logs mnist-ghcr; docker rm -f mnist-ghcr' EXIT
+          TEST_BASE_URL=http://127.0.0.1:18080 TEST_MODEL_VERSION="$VERSION" python3 -m unittest discover -s tests -p test_http.py -v
+      - name: SBOM for published amd64 image
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        with:
+          image: ${{ steps.release.outputs.image }}@${{ steps.build.outputs.digest }}
+          syft-version: v1.57.2
+          format: spdx-json
+          artifact-name: sbom-amd64-${{ steps.release.outputs.version }}.spdx.json
+          output-file: sbom-amd64.spdx.json
+          upload-release-assets: false
