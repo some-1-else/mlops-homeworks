@@ -30,6 +30,7 @@ def main():
                     out.write(chunk)
         if digest(Path(name)) != SHA:
             raise ValueError('Downloaded model SHA-256 mismatch')
+        os.chmod(name, 0o644)  # The image runs as a non-root UID.
         os.replace(name, DEST)
         print('Verified model:', SHA)
     finally:
