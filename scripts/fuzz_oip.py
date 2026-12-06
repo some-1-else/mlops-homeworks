@@ -99,21 +99,25 @@ def main():
     raw = json.dumps(good).encode().replace(b'"name": "images"', b'"name": "wrong", "name": "images"', 1)
     assert raw.count(b'"name"') == 2
     cases.append(('duplicate_json_field',None,raw,400))
+    def recovery(name):
+        health, _ = call('/v2/health/ready')
+        infer_status, reply = call(prefix+'/infer', good)
+        ok = health == 200 and infer_status == 200 and isinstance(reply, dict) and len(reply.get('outputs', [])) == 1
+        record(name + '_recovery', ok, {'health_status': health, 'inference_status': infer_status})
     for name,q,raw,expected_status in cases:
         status, reply = call(prefix+'/infer',q,raw)
         correct_error = isinstance(reply,dict) and set(reply)=={'error'} and isinstance(reply['error'],str)
         record(name, status == expected_status and correct_error, {'status':status,'expected':expected_status,'error_format':correct_error})
-        health, _ = call('/v2/health/ready')
-        record(name+'_recovery', health==200, {'status':health})
+        recovery(name)
     for path in ('/v2/models/unknown/infer', f'/v2/models/{args.model}/versions/unknown/infer'):
         status, reply=call(path,good)
         record('unknown_'+path.split('/')[-2],status==404 and isinstance(reply,dict) and set(reply)=={'error'}, {'status':status})
-        health,_=call('/v2/health/ready'); record('unknown_recovery',health==200,{'status':health})
+        recovery('unknown')
     for magnitude in (0.0, -0.0, 1e-45, 1.0, -1.0, 3.4028234663852886e38):
         q=copy.deepcopy(good); q['inputs'][0]['data']=[magnitude]*int(np.prod(spatial))
         status,reply=call(prefix+'/infer',q)
         record('boundary_'+str(magnitude),status==200,{'status':status,'reply_error':reply.get('error') if isinstance(reply,dict) else None})
-        health,_=call('/v2/health/ready'); record('boundary_recovery',health==200,{'status':health})
+        recovery('boundary')
     report={'seed':SEED,'model_metadata':meta,'http_requests':count,'passed':sum(r['pass'] for r in rows),'failed':sum(not r['pass'] for r in rows),'cases':rows}
     path=Path(args.output);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='cases'},ensure_ascii=False))
