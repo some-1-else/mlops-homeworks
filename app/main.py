@@ -205,15 +205,24 @@ def validate(payload):
 
 def infer_sync(app, payload):
     x, outputs = validate(payload)
-    with app.state.lock:
+    with app.state.lock, np.errstate(over='ignore', invalid='ignore'):
         y = app.state.evaluator.run(None, {'images': x})[0]
     if not np.isfinite(y).all():
-        raise ProtocolError('Inference produced non-finite output', 500)
+        raise ProtocolError('Input causes non-finite inference output', 400)
     result = {'model_name': MODEL_NAME, 'model_version': MODEL_VERSION, 'outputs': []}
     if 'id' in payload:
         result['id'] = payload['id']
     if outputs is None or outputs:
         result['outputs'].append({'name': 'logits', 'datatype': 'FP32', 'shape': list(y.shape), 'data': y.reshape(-1).tolist()})
+    return result
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate JSON key')
+        result[key] = value
     return result
 
 
@@ -228,7 +237,7 @@ async def infer(name: str, request: Request, version: str = None):
     if not ready(request):
         raise ProtocolError('Model is not ready', 503)
     try:
-        payload = json.loads(await request.body(), parse_constant=reject_constant)
+        payload = json.loads(await request.body(), parse_constant=reject_constant, object_pairs_hook=unique_object)
     except (ValueError, UnicodeDecodeError, RecursionError):
         fail('Invalid JSON')
     return await run_in_threadpool(infer_sync, request.app, payload)

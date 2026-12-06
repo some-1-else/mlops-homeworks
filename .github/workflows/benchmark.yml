@@ -6,6 +6,15 @@ on:
         type: choice
         options: [full, fuzz]
         default: full
+      image_ref:
+        description: Published image digest
+        required: true
+        default: ghcr.io/some-1-else/mlops-homeworks@sha256:11ec6cb134fcb62f779eb3a0b0981ddf52bbcd16db47efc99513b5fee3d9e744
+        type: string
+      model_version:
+        required: true
+        default: '1.0.0'
+        type: string
 permissions:
   contents: read
   packages: read
@@ -14,7 +23,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      IMAGE: ghcr.io/some-1-else/mlops-homeworks@sha256:11ec6cb134fcb62f779eb3a0b0981ddf52bbcd16db47efc99513b5fee3d9e744
+      IMAGE: ${{ inputs.image_ref }}
+      MODEL_VERSION: ${{ inputs.model_version }}
       OPENBLAS_NUM_THREADS: '2'
       OMP_NUM_THREADS: '2'
     steps:
@@ -40,10 +50,10 @@ jobs:
           mkdir -p results
           python -c 'import json; d=json.load(open("/tmp/hostconfig.json")); print(json.dumps({k:d[k] for k in ("NanoCpus","Memory")},indent=2))' > results/container_limits.json
       - name: Fuzz protocol
-        run: python scripts/fuzz_oip.py --output results/fuzz.json
+        run: python scripts/fuzz_oip.py --version "$MODEL_VERSION" --output results/fuzz.json
       - name: Load test and direct inference baseline
         if: inputs.mode != 'fuzz'
-        run: python scripts/load_oip.py --seconds 6 --repeats 3 --output results/load.json
+        run: python scripts/load_oip.py --version "$MODEL_VERSION" --seconds 6 --repeats 3 --output results/load.json
       - name: Upload raw results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

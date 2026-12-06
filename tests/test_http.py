@@ -128,7 +128,12 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(status, 400, result)
             self.assertEqual(list(result), ['error'])
             self.assertIsInstance(result['error'], str)
-        for raw in (b'{broken', b'{"inputs": [NaN]}'):
+        duplicate = json.dumps(p).encode().replace(b'"name": "images"', b'"name": "wrong", "name": "images"', 1)
+        extreme = copy.deepcopy(p); extreme['inputs'][0]['data'] = [3.4028234663852886e38] * 784
+        status, result = request(MODEL_PREFIX + '/infer', extreme)
+        self.assertEqual(status, 400); self.assertEqual(list(result), ['error'])
+        self.assertEqual(request(MODEL_PREFIX + '/infer', p)[0], 200)
+        for raw in (b'{broken', b'{"inputs": [NaN]}', duplicate):
             self.assertEqual(request(MODEL_PREFIX + '/infer', raw=raw)[0], 400)
         for prefix in ('/v2/models/missing', MODEL_PREFIX + '/versions/unknown'):
             for suffix in ('', '/ready'):

@@ -123,7 +123,9 @@ def main():
     for magnitude in (0.0, -0.0, 1e-45, 1.0, -1.0, 3.4028234663852886e38):
         q=copy.deepcopy(good); q['inputs'][0]['data']=[magnitude]*int(np.prod(spatial))
         status,reply=call(prefix+'/infer',q)
-        record('boundary_'+str(magnitude),status==200,{'status':status,'reply_error':reply.get('error') if isinstance(reply,dict) else None})
+        expected = 400 if magnitude > 1e38 else 200
+        valid_error = isinstance(reply, dict) and set(reply) == {'error'} and isinstance(reply['error'], str)
+        record('boundary_'+str(magnitude), status == expected and (expected == 200 or valid_error), {'status':status, 'expected':expected, 'reply_error':reply.get('error') if isinstance(reply,dict) else None})
         recovery('boundary')
     report={'seed':SEED,'model_metadata':meta,'http_requests':count,'passed':sum(r['pass'] for r in rows),'failed':sum(not r['pass'] for r in rows),'cases':rows}
     path=Path(args.output);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
