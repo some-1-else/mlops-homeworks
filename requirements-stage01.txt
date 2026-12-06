@@ -1,0 +1,6 @@
+# Python 3.14.5, macOS arm64; pinned direct and transitive dependencies.
+onnx==1.23.2
+numpy==2.5.5
+ml_dtypes==0.7.0
+protobuf==7.36.2
+typing_extensions==4.16.0

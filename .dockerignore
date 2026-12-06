@@ -1,0 +1,8 @@
+**
+!requirements-runtime.txt
+!app/
+!app/*.py
+!artifacts/
+!artifacts/model.onnx
+!docs/
+!docs/model_provenance.md
