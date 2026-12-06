@@ -1,0 +1,653 @@
+{
+  "seed": 20261206,
+  "model_metadata": {
+    "name": "mnist",
+    "versions": [
+      "1.0.0"
+    ],
+    "platform": "onnx_onnxv1",
+    "inputs": [
+      {
+        "name": "images",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          1,
+          28,
+          28
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          10
+        ]
+      }
+    ]
+  },
+  "http_requests": 109,
+  "passed": 72,
+  "failed": 2,
+  "cases": [
+    {
+      "case": "valid_batch_1",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "max_abs_error": 0.0
+      }
+    },
+    {
+      "case": "valid_batch_2",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "max_abs_error": 0.0
+      }
+    },
+    {
+      "case": "valid_batch_4",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "max_abs_error": 0.0
+      }
+    },
+    {
+      "case": "valid_batch_16",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "max_abs_error": 0.0
+      }
+    },
+    {
+      "case": "valid_batch_64",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "max_abs_error": 0.0
+      }
+    },
+    {
+      "case": "valid_batch_256",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "max_abs_error": 0.0
+      }
+    },
+    {
+      "case": "missing_inputs",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "missing_inputs_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "empty_inputs",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "empty_inputs_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "duplicate_tensors",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "duplicate_tensors_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "wrong_name",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "wrong_name_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "missing_name",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "missing_name_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "missing_shape",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "missing_shape_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "missing_datatype",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "missing_datatype_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "missing_data",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "missing_data_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "wrong_type",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "wrong_type_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "bool_dimension",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "bool_dimension_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "zero_batch",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "zero_batch_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "negative_batch",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "negative_batch_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "batch_above_limit",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "batch_above_limit_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "wrong_rank",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "wrong_rank_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "wrong_spatial",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "wrong_spatial_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "too_few_elements",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "too_few_elements_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "too_many_elements",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "too_many_elements_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "bool_element",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "bool_element_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "string_element",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "string_element_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "unknown_output",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "unknown_output_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "duplicate_output",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "duplicate_output_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "null_outputs",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "null_outputs_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "nonempty_parameters",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "nonempty_parameters_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "malformed_json",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "malformed_json_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "nonstandard_nan",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "expected": 400,
+        "error_format": true
+      }
+    },
+    {
+      "case": "nonstandard_nan_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "duplicate_json_field",
+      "pass": false,
+      "detail": {
+        "status": 200,
+        "expected": 400,
+        "error_format": false
+      }
+    },
+    {
+      "case": "duplicate_json_field_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "unknown_unknown",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "case": "unknown_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "unknown_unknown",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "case": "unknown_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "boundary_0.0",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reply_error": null
+      }
+    },
+    {
+      "case": "boundary_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "boundary_-0.0",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reply_error": null
+      }
+    },
+    {
+      "case": "boundary_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "boundary_1e-45",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reply_error": null
+      }
+    },
+    {
+      "case": "boundary_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "boundary_1.0",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reply_error": null
+      }
+    },
+    {
+      "case": "boundary_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "boundary_-1.0",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reply_error": null
+      }
+    },
+    {
+      "case": "boundary_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    },
+    {
+      "case": "boundary_3.4028234663852886e+38",
+      "pass": false,
+      "detail": {
+        "status": 500,
+        "reply_error": "Inference produced non-finite output"
+      }
+    },
+    {
+      "case": "boundary_recovery",
+      "pass": true,
+      "detail": {
+        "health_status": 200,
+        "inference_status": 200
+      }
+    }
+  ]
+}

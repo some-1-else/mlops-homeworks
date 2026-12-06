@@ -26,3 +26,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+Дополнительная проверка 6 декабря 2026 года: связанный автором проекта обучения [tsilva/dlab](https://github.com/tsilva/dlab) проверен на коммите `b839b5e4b20c1b6c0ce5eba8f3262eb02fd993eb`. Рекурсивное дерево GitHub API содержало 371 элемент, `truncated=false`; файлов с именами, содержащими license/licence/copyright/notice, не обнаружено. GitHub API `/license` вернул 404; README также не содержит сведений о лицензии весов. Это не доказывает отсутствия прав или лицензии, но не даёт точного применимого к файлу ONNX уведомления copyright. [Карточка HF на закреплённой ревизии](https://huggingface.co/tsilva/mnist-classifier-mlp/blob/e73e9bcbe06d7521a044e93f7b799b5b03ecf2bd/README.md) по-прежнему указывает MIT. Публичный выпуск не выполнялся.

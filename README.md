@@ -16,3 +16,25 @@ python3 -m venv .venv
 Сборка и запуск контейнера: [этап 3](docs/stage_03_docker.md). Происхождение модели и MIT: [model_provenance.md](docs/model_provenance.md). Оригинальное copyright notice не найдено; публичное распространение модели и образа отложено до выяснения. Доступность транзитивных зависимостей согласно официальным правилам SBOM не подтверждена.
 
 CI/CD и состояние проверок GitHub Actions / GHCR: [этап 4](docs/stage_04_cicd.md). Один 784-байтовый образец MNIST сохранён для теста, полный датасет не включён.
+
+## Кратко для преподавателя
+
+Релиз `1.0.0` содержит модели обеих архитектур. Сейчас образ **приватный**: команды ниже работают только у пользователя с правом чтения пакета и токеном GitHub с `read:packages`. До публичного выпуска нужно разрешить вопрос notice и проверить анонимный pull; проект пока не считается готовым к публичной сдаче.
+
+```bash
+# Имя учётной записи с доступом задайте в GITHUB_USER, секрет заранее передайте в CR_PAT; не помещайте токен в файл проекта.
+printf '%s' "$CR_PAT" | docker login ghcr.io -u "$GITHUB_USER" --password-stdin
+docker pull ghcr.io/some-1-else/mlops-homeworks@sha256:11ec6cb134fcb62f779eb3a0b0981ddf52bbcd16db47efc99513b5fee3d9e744
+docker run --rm --name mnist -p 127.0.0.1:8080:8080 ghcr.io/some-1-else/mlops-homeworks@sha256:11ec6cb134fcb62f779eb3a0b0981ddf52bbcd16db47efc99513b5fee3d9e744
+```
+
+В другом терминале:
+
+```bash
+curl -fsS http://127.0.0.1:8080/v2/models/mnist/versions/1.0.0
+python3 -c 'import json; print(json.dumps({"inputs":[{"name":"images","shape":[1,1,28,28],"datatype":"FP32","data":[0.0]*784}]}))' | curl -fsS -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8080/v2/models/mnist/versions/1.0.0/infer
+```
+
+Это синтетический smoke-test, а не распознавание конкретной цифры. Для реальных изображений клиент должен подготовить нормализованный тензор согласно [контракту](docs/stage_02_serving.md).
+
+Итоговые отчёты: [fuzzing и лицензия](docs/stage_05_testing.md), [нагрузка](docs/load_testing.md), [готовность ДЗ1](docs/hw1_checklist.md). Сырые результаты и сценарии лежат в `results/` и `scripts/`.
