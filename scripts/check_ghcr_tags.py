@@ -1,4 +1,4 @@
-"""Fail closed if a GHCR package is public or either target tag exists."""
+"""Fail closed if the GHCR package cannot be verified or a target tag exists."""
 import json
 import os
 import urllib.error
@@ -23,9 +23,9 @@ def get(url):
 
 info = get(base)
 if info is None:
-    raise SystemExit('Cannot verify existing private package; refusing to publish')
-if info.get('visibility') != 'private':
-    raise SystemExit('Refusing to publish: existing package is not private')
+    raise SystemExit('Cannot verify existing package; refusing to publish')
+if info.get('visibility') not in ('private', 'public'):
+    raise SystemExit('Refusing to publish: unknown package visibility')
 for page in range(1, 101):
     versions = get(base + f'/versions?per_page=100&page={page}')
     if versions is None:
@@ -38,4 +38,4 @@ for page in range(1, 101):
         break
 else:
     raise SystemExit('Too many pages to safely confirm tag uniqueness')
-print('Private package exists; target tags are absent')
+print('Package verified; target tags are absent')

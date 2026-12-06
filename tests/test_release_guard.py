@@ -1,4 +1,4 @@
-"""The release guard must reject missing, public or already tagged packages."""
+"""The release guard must reject missing, unknown-visibility or already tagged packages."""
 import io
 import json
 import os
@@ -29,9 +29,9 @@ class ReleaseGuardTests(unittest.TestCase):
         finally:
             error.close()
 
-    def test_public_package_rejected(self):
-        with self.assertRaisesRegex(SystemExit, 'not private'):
-            self.run_guard([response({'visibility': 'public'})])
+    def test_unknown_visibility_rejected(self):
+        with self.assertRaisesRegex(SystemExit, 'unknown package visibility'):
+            self.run_guard([response({'visibility': 'internal'})])
 
     def test_existing_tag_rejected(self):
         versions = [{'metadata': {'container': {'tags': ['1.0.0']}}}]
@@ -40,3 +40,6 @@ class ReleaseGuardTests(unittest.TestCase):
 
     def test_private_package_with_new_tags_passes(self):
         self.run_guard([response({'visibility': 'private'}), response([])])
+
+    def test_public_package_with_new_tags_passes(self):
+        self.run_guard([response({'visibility': 'public'}), response([])])

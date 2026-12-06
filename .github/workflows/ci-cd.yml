@@ -1,4 +1,4 @@
-name: CI and private GHCR delivery
+name: CI and GHCR delivery
 
 on:
   push:
@@ -97,7 +97,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and publish private multi-platform image
+      - name: Build and publish multi-platform image
         id: build
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
