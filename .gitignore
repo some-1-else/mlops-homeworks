@@ -19,3 +19,5 @@ __pycache__/
 artifacts/*.onnx
 data/*
 !data/mnist-test-00000.raw
+
+audit-output/

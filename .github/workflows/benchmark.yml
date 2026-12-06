@@ -47,19 +47,19 @@ jobs:
           for i in $(seq 1 90); do curl -fsS http://127.0.0.1:18080/v2/health/ready && break; sleep 1; done
           curl -fsS http://127.0.0.1:18080/v2/health/ready
           docker inspect mnist-bench --format '{{json .HostConfig}}' > /tmp/hostconfig.json
-          mkdir -p results
-          python -c 'import json; d=json.load(open("/tmp/hostconfig.json")); print(json.dumps({k:d[k] for k in ("NanoCpus","Memory")},indent=2))' > results/container_limits.json
+          mkdir -p audit-output
+          python -c 'import json; d=json.load(open("/tmp/hostconfig.json")); print(json.dumps({k:d[k] for k in ("NanoCpus","Memory")},indent=2))' > audit-output/container_limits.json
       - name: Fuzz protocol
-        run: python scripts/fuzz_oip.py --version "$MODEL_VERSION" --output results/fuzz.json
+        run: python scripts/fuzz_oip.py --version "$MODEL_VERSION" --output audit-output/fuzz.json
       - name: Load test and direct inference baseline
         if: inputs.mode != 'fuzz'
-        run: python scripts/load_oip.py --version "$MODEL_VERSION" --seconds 6 --repeats 3 --output results/load.json
+        run: python scripts/load_oip.py --version "$MODEL_VERSION" --seconds 6 --repeats 3 --output audit-output/load.json
       - name: Upload raw results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: audit-results
-          path: results/
+          path: audit-output/
       - name: Cleanup
         if: always()
         run: docker logs mnist-bench || true; docker rm -f mnist-bench || true
