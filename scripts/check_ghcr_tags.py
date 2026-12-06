@@ -1,7 +1,6 @@
 """Fail closed if a GHCR package is public or either target tag exists."""
 import json
 import os
-import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -24,8 +23,7 @@ def get(url):
 
 info = get(base)
 if info is None:
-    print('Package not found; GitHub creates a first package as private. Verify after publication.')
-    sys.exit(0)
+    raise SystemExit('Cannot verify existing private package; refusing to publish')
 if info.get('visibility') != 'private':
     raise SystemExit('Refusing to publish: existing package is not private')
 for page in range(1, 101):
