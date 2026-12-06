@@ -1,6 +1,11 @@
 name: Audit published private image
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [full, fuzz]
+        default: full
 permissions:
   contents: read
   packages: read
@@ -37,6 +42,7 @@ jobs:
       - name: Fuzz protocol
         run: python scripts/fuzz_oip.py --output results/fuzz.json
       - name: Load test and direct inference baseline
+        if: inputs.mode != 'fuzz'
         run: python scripts/load_oip.py --seconds 6 --repeats 3 --output results/load.json
       - name: Upload raw results
         if: always()

@@ -68,6 +68,12 @@ def main():
             record(f'valid_batch_{batch}', False, {'status':status,'error':str(e)})
     x = np.zeros((1,*spatial), dtype=np.float32)
     good = body(x)
+    for outputs, name in (([{'name':out['name']}], 'explicit_output'), ([], 'empty_outputs')):
+        q = copy.deepcopy(good); q['outputs'] = outputs
+        status, reply = call(prefix + '/infer', q)
+        expected_names = [out['name']] if outputs else []
+        names = [v.get('name') for v in reply.get('outputs', [])] if isinstance(reply, dict) else None
+        record(name, status == 200 and names == expected_names, {'status': status, 'output_names': names})
     cases = []
     def add(name, mutation):
         q = copy.deepcopy(good); mutation(q); cases.append((name,q,None,400))
@@ -90,6 +96,7 @@ def main():
     add('too_many_elements', lambda q:q['inputs'][0]['data'].append(0))
     add('bool_element', lambda q:q['inputs'][0]['data'].__setitem__(0,True))
     add('string_element', lambda q:q['inputs'][0]['data'].__setitem__(0,'0'))
+    add('missing_output_name', lambda q:q.update(outputs=[{}]))
     add('unknown_output', lambda q:q.update(outputs=[{'name':'bad'}]))
     add('duplicate_output', lambda q:q.update(outputs=[{'name':out['name']},{'name':out['name'] }]))
     add('null_outputs', lambda q:q.update(outputs=None))
