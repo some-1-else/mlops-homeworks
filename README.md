@@ -19,16 +19,14 @@ CI/CD и состояние проверок GitHub Actions / GHCR: [этап 4]
 
 ## Кратко для преподавателя
 
-Исправленный релиз `1.0.1` содержит образы обеих архитектур. Пакет пока **приватный**; владелец самостоятельно изменит видимость GHCR. До проверки анонимного pull ДЗ нельзя считать готовым к публичной сдаче. При последней проверке 7 декабря 2026 года GHCR ещё возвращал `unauthorized` для анонимного pull; для текущего приватного доступа необходим токен с `read:packages`.
+Пакет [ghcr.io/some-1-else/mlops-homeworks](https://github.com/users/some-1-else/packages/container/package/mlops-homeworks) публичный; релиз `1.0.1` поддерживает `linux/amd64` и `linux/arm64`. Теги `1.0.1` и `2.0.1` скачаны без авторизации 7 декабря 2026 года. Digest закрепляет точное содержимое образа:
 
 ```bash
-# Имя учётной записи с доступом задайте в GITHUB_USER, секрет заранее передайте в CR_PAT; не помещайте токен в файл проекта.
-printf '%s' "$CR_PAT" | docker login ghcr.io -u "$GITHUB_USER" --password-stdin
 docker pull ghcr.io/some-1-else/mlops-homeworks@sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c
 docker run --rm --name mnist -p 127.0.0.1:8080:8080 ghcr.io/some-1-else/mlops-homeworks@sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c
 ```
 
-После перевода **пакета** в Public вход в GHCR для этих команд больше не потребуется.
+Сервис внутри контейнера слушает порт `8080`. GitHub-репозиторий исходного кода остаётся приватным.
 
 В другом терминале:
 
