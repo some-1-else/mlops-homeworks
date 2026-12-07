@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-download
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: download
+          image: ghcr.io/some-1-else/mlops-homeworks:1.0.1@sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c
+          command: ["python", "-c"]
+          args:
+            - |
+              import hashlib, os, pathlib, tempfile, urllib.request
+              dest = pathlib.Path('/models/model.onnx')
+              sha = 'be9a4f4b24d53079e4a69e36e42fad89df1b307535582c03fa617ef4ee90eb71'
+              url = 'https://huggingface.co/tsilva/mnist-classifier-mlp/resolve/e73e9bcbe06d7521a044e93f7b799b5b03ecf2bd/model.onnx'
+              def digest(path):
+                  with path.open('rb') as f:
+                      return hashlib.file_digest(f, 'sha256').hexdigest()
+              if dest.is_file() and digest(dest) == sha:
+                  print('Verified model already exists; download skipped', flush=True)
+              else:
+                  name = None
+                  try:
+                      with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as out:
+                          name = out.name
+                          with urllib.request.urlopen(url, timeout=90) as response:
+                              while chunk := response.read(1024 * 1024):
+                                  out.write(chunk)
+                      if digest(pathlib.Path(name)) != sha:
+                          raise ValueError('Downloaded model SHA-256 mismatch')
+                      os.chmod(name, 0o644)
+                      os.replace(name, dest)
+                      print('Downloaded and verified model:', sha, flush=True)
+                  finally:
+                      if name and os.path.exists(name):
+                          os.unlink(name)
+          volumeMounts:
+            - name: model-data
+              mountPath: /models
+      volumes:
+        - name: model-data
+          persistentVolumeClaim:
+            claimName: inference-data

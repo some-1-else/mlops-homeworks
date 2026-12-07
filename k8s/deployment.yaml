@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: inference
+  template:
+    metadata:
+      labels:
+        app: inference
+    spec:
+      initContainers:
+        - name: wait-for-model
+          image: ghcr.io/some-1-else/mlops-homeworks:1.0.1@sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c
+          command: ["python", "-c"]
+          args:
+            - |
+              import os, pathlib, time
+              path = pathlib.Path(os.environ['MODEL_PATH'])
+              while not path.is_file():
+                  print('Waiting for model on PVC', flush=True)
+                  time.sleep(2)
+          envFrom:
+            - configMapRef:
+                name: inference-config
+          volumeMounts:
+            - name: model-data
+              mountPath: /models
+              readOnly: true
+      containers:
+        - name: inference
+          image: ghcr.io/some-1-else/mlops-homeworks:1.0.1@sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c
+          envFrom:
+            - configMapRef:
+                name: inference-config
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /v2/health/ready
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /v2/health/live
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: model-data
+              mountPath: /models
+              readOnly: true
+      volumes:
+        - name: model-data
+          persistentVolumeClaim:
+            claimName: inference-data
+            readOnly: true
