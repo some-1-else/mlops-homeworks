@@ -33,7 +33,7 @@ kubectl --context docker-desktop -n mlops-hw2 port-forward service/inference 808
 
 ```bash
 curl -fsS http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1
-curl -fsS -H 'Content-Type: application/json' --data-binary @k8s/inference-request.json http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1/infer
+curl -fsS -H 'Content-Type: application/json' --data-binary @inference-request.json http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1/infer
 ```
 
 Полный журнал проверок и ограничения — в [отчёте этапа 3](hw2_stage_03.md). В локальном Metrics Server отключена проверка TLS-сертификата kubelet, как описано в этом отчёте; для production такая настройка не рекомендуется.

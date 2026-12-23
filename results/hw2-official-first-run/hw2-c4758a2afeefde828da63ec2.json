@@ -1,0 +1,59 @@
+{
+  "user": "nikitasudarikov",
+  "index": "",
+  "run": "c4758a2afeefde828da63ec2",
+  "started": "2026-12-23T19:35:50.117665Z",
+  "score": 10,
+  "max": 13,
+  "stage": "finished",
+  "checks": [
+    {
+      "test": "deployment",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "service",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "probes",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "pvc",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "config",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "update",
+      "points": 0,
+      "max": 1,
+      "status": "SKIP"
+    },
+    {
+      "test": "database",
+      "points": 0,
+      "max": 1,
+      "status": "SKIP"
+    },
+    {
+      "test": "hpa",
+      "points": 0,
+      "max": 1,
+      "status": "SKIP"
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 # ДЗ2, этап 1: Deployment и Service
 
+Актуализация после получения официального чекера: `check.yaml` и `inference-request.json` находятся в корне, `k8s/` содержит только Kubernetes-манифесты. Схема используемых полей подтверждена принятием конфигурации чекером. Исторические ограничения формата ниже относятся к первому этапу подготовки.
 ## Что подготовлено
 
 `k8s/deployment.yaml` создаёт Deployment `inference` с двумя одинаковыми репликами сервиса ДЗ1. Образ `1.0.1` закреплён по multi-platform digest `sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c`: Kubernetes выберет вариант для архитектуры узла, а digest зафиксирует содержимое. Контейнер слушает TCP-порт 8080. Специальные привилегии и права Kubernetes API сервису не требуются.
 
 `k8s/service.yaml` создаёт внутренний Service `inference` типа ClusterIP на порту 8080. У Deployment и Service нет `metadata.namespace`: namespace задаётся командой применения, поэтому те же файлы можно использовать во временном namespace преподавателя.
 
-`k8s/inference-request.json` — корректный синтетический OIP-запрос: 784 нулевых числа, FP32, форма `[1, 1, 28, 28]`. Это проверка работы сервиса, не пример реальной цифры. `k8s/check.yaml` — предварительная запись известных условий: HTTP, порт и путь к запросу относительно корня репозитория. Точная схема проверяющей системы не предоставлена; совместимость этого файла с ней не подтверждена. Это не Kubernetes-манифест, применять его через `kubectl apply` не нужно.
+`inference-request.json` — корректный синтетический OIP-запрос: 784 нулевых числа, FP32, форма `[1, 1, 28, 28]`. Это проверка работы сервиса, не пример реальной цифры. `check.yaml` — предварительная запись известных условий: HTTP, порт и путь к запросу относительно корня репозитория. Точная схема проверяющей системы не предоставлена; совместимость этого файла с ней не подтверждена. Это не Kubernetes-манифест, применять его через `kubectl apply` не нужно.
 
 ## Основные понятия
 
@@ -63,7 +64,7 @@ kubectl --context docker-desktop -n mlops-hw2 port-forward service/inference 808
 
 ```bash
 curl -fsS http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1
-curl -fsS -H 'Content-Type: application/json' --data-binary @k8s/inference-request.json http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1/infer
+curl -fsS -H 'Content-Type: application/json' --data-binary @inference-request.json http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1/infer
 ```
 
 Ответ инференса содержит `model_name: mnist`, `model_version: 1.0.1` и выход `logits` формы `[1, 10]`. Туннель можно остановить Ctrl+C. При необходимости удалить только учебный namespace: `kubectl --context docker-desktop delete namespace mlops-hw2`.

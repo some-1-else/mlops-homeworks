@@ -1,0 +1,5 @@
+transport: http
+port: 8080
+request: inference-request.json
+updateImage: ghcr.io/some-1-else/mlops-homeworks:2.0.1@sha256:35c8f8b5f43632c96eedc987948b8da5355c6011e33fcd11ea4eefbd4c20201d
+hpa: true

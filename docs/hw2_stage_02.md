@@ -1,5 +1,6 @@
 # ДЗ2, этап 2: конфигурация, хранение модели и проверки
 
+Актуализация после получения официального чекера: `check.yaml` и `inference-request.json` находятся в корне, `k8s/` содержит только Kubernetes-манифесты. Схема используемых полей подтверждена принятием конфигурации чекером. Исторические ограничения формата ниже относятся к первому этапу подготовки.
 ## Как устроено
 
 Сервис ДЗ1 и его образ не менялись. ConfigMap `inference-config` содержит `MODEL_NAME=mnist` и `MODEL_PATH=/models/model.onnx`. Deployment передаёт их контейнеру как переменные окружения. В отличие от файлов ConfigMap, переменные окружения уже запущенного процесса автоматически не обновляются: после изменения ConfigMap требуется перезапуск Pod, например `kubectl rollout restart deployment/inference`.
@@ -48,7 +49,7 @@ kubectl --context docker-desktop -n mlops-hw2 port-forward service/inference 808
 
 ```bash
 curl -fsS http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1
-curl -fsS -H 'Content-Type: application/json' --data-binary @k8s/inference-request.json http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1/infer
+curl -fsS -H 'Content-Type: application/json' --data-binary @inference-request.json http://127.0.0.1:8080/v2/models/mnist/versions/1.0.1/infer
 ```
 
 Проверка настройки имени и восстановление исходного значения:

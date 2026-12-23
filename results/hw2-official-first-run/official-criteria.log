@@ -1,0 +1,97 @@
+Локальная проверка ДЗ2 без отправки в S3.
+Kubernetes context "docker-desktop"
+Namespace hw2-89f562f8a33be5f3
+Проверка: deployment
+deployment PASS 2/2
+Проверка: service
+Pod hw2-dns-4c8d89cebc: ожидание до 1m30s
+Pod hw2-dns-4c8d89cebc: Pending ContainerCreating (0s)
+Pod hw2-dns-4c8d89cebc: Pending Completed (код 0) (4s)
+Pod hw2-dns-4c8d89cebc: Succeeded (6s)
+service PASS 2/2
+Pod files-e1c479da50: ожидание до 2m0s
+Pod files-e1c479da50: Pending ContainerCreating (0s)
+Pod files-e1c479da50: Pending Completed (код 0) (2s)
+Pod files-e1c479da50: Succeeded (4s)
+Проверка: probes
+probes PASS 2/2
+Проверка: pvc
+Pod files-4365904ad5: ожидание до 2m0s
+Pod files-4365904ad5: Pending ContainerCreating (0s)
+Pod files-4365904ad5: Pending Completed (код 0) (2s)
+Pod files-4365904ad5: Succeeded (4s)
+pvc PASS 2/2
+Проверка: config
+config PASS 2/2
+update SKIP 0/1
+database SKIP 0/1
+hpa SKIP 0/1
+{
+  "user": "nikitasudarikov",
+  "index": "",
+  "run": "c4758a2afeefde828da63ec2",
+  "started": "2026-12-23T19:35:50.117665Z",
+  "score": 10,
+  "max": 13,
+  "stage": "finished",
+  "checks": [
+    {
+      "test": "deployment",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "service",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "probes",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "pvc",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "config",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "update",
+      "points": 0,
+      "max": 1,
+      "status": "SKIP"
+    },
+    {
+      "test": "database",
+      "points": 0,
+      "max": 1,
+      "status": "SKIP"
+    },
+    {
+      "test": "hpa",
+      "points": 0,
+      "max": 1,
+      "status": "SKIP"
+    }
+  ]
+}
+PASS  2/2  Deployment, реплики и ресурсы
+PASS  2/2  Service, DNS и inference
+PASS  2/2  Пробы и восстановление реплик
+PASS  2/2  Загрузка и сохранность модели на PVC
+PASS  2/2  ConfigMap и смена имени модели
+SKIP  —    Обновление и откат
+SKIP  —    База признаков и Secret
+SKIP  —    Масштабирование HPA
+Итого: 10 из 13 баллов
+Отчёт: hw2-c4758a2afeefde828da63ec2.json
