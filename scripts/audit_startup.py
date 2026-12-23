@@ -39,10 +39,10 @@ def audit(image, number):
     print(json.dumps({key: config.get(key) for key in ('Entrypoint', 'Cmd', 'ExposedPorts', 'Env', 'User', 'WorkingDir')}), flush=True)
     print('architecture', info['Architecture'], 'digests', info['RepoDigests'], flush=True)
     ports = [int(p.split('/')[0]) for p in (config.get('ExposedPorts') or {}) if p.endswith('/tcp')]
-    ports = list(dict.fromkeys(ports + [8080, 8000, 5000, 80]))
+    ports = ports or [8080, 8000]
     for trial in range(3):
         name = f'audit-{number}-{trial}'
-        args = ['create', '--name', name, '--network', 'startup-audit', '--cpus=4', '--memory=16g']
+        args = ['create', '--name', name, '--network', 'startup-audit', f'--cpus={min(4, os.cpu_count())}', '--memory=16g']
         for port in ports:
             args += ['-p', f'127.0.0.1::{port}']
         docker(*args, image)
