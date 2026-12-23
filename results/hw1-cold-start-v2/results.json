@@ -1,0 +1,1246 @@
+{
+  "host": {
+    "machine": "x86_64",
+    "cpus": 2,
+    "meminfo": "MemTotal:        8122960 kB"
+  },
+  "images": [
+    {
+      "label": "ours",
+      "image": "ghcr.io/some-1-else/mlops-homeworks:1.0.1",
+      "registry": {
+        "digest": "sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c",
+        "manifest": {
+          "schemaVersion": 2,
+          "mediaType": "application/vnd.oci.image.index.v1+json",
+          "manifests": [
+            {
+              "mediaType": "application/vnd.oci.image.manifest.v1+json",
+              "digest": "sha256:786f552be843d7a68da4bcbf5a42c5622ed48243cc4347260f0f2c9b5d312972",
+              "size": 2383,
+              "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+              }
+            },
+            {
+              "mediaType": "application/vnd.oci.image.manifest.v1+json",
+              "digest": "sha256:7a5d03b8688a80c5604d2d77373e2dab5551a31f436306fc16fad0240c03b7c5",
+              "size": 2383,
+              "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+              }
+            },
+            {
+              "mediaType": "application/vnd.oci.image.manifest.v1+json",
+              "digest": "sha256:7ea8980082f45485610efe0aa93e68f2862925bb3d442a1b38dc6dca8fb4503a",
+              "size": 838,
+              "annotations": {
+                "vnd.docker.reference.digest": "sha256:786f552be843d7a68da4bcbf5a42c5622ed48243cc4347260f0f2c9b5d312972",
+                "vnd.docker.reference.type": "attestation-manifest"
+              },
+              "platform": {
+                "architecture": "unknown",
+                "os": "unknown"
+              }
+            },
+            {
+              "mediaType": "application/vnd.oci.image.manifest.v1+json",
+              "digest": "sha256:fb4d3e0f2e237a55d1ee545aed7d1daffe079f952b31b81d477a48dbaeaffc3e",
+              "size": 838,
+              "annotations": {
+                "vnd.docker.reference.digest": "sha256:7a5d03b8688a80c5604d2d77373e2dab5551a31f436306fc16fad0240c03b7c5",
+                "vnd.docker.reference.type": "attestation-manifest"
+              },
+              "platform": {
+                "architecture": "unknown",
+                "os": "unknown"
+              }
+            }
+          ]
+        }
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "docker_start_s": 0.18309159099999306,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.4954655239999965,
+          "http_s": 1.530096045999997,
+          "ready_s": 1.5313038620000015,
+          "failed_polls": 63,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1.0.1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"images\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "versioned_inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "peer": "b'{\"live\":true}'",
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2104,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:49.239799996Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:49.239799996Z",
+            "FinishedAt": "2026-12-23T19:56:51.515520434Z"
+          }
+        },
+        {
+          "trial": 1,
+          "docker_start_s": 0.1299164870000027,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.4550626709999932,
+          "http_s": 1.4903714449999939,
+          "ready_s": 1.491790432000002,
+          "failed_polls": 63,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1.0.1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"images\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "versioned_inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "peer": "b'{\"live\":true}'",
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2400,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:51.680043428Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:51.680043428Z",
+            "FinishedAt": "2026-12-23T19:56:53.905289793Z"
+          }
+        },
+        {
+          "trial": 2,
+          "docker_start_s": 0.12315434100000289,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.526552768000002,
+          "http_s": 1.5618754230000036,
+          "ready_s": 1.563290906000006,
+          "failed_polls": 67,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1.0.1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"images\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "versioned_inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "peer": "b'{\"live\":true}'",
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2690,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:54.070987054Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:54.070987054Z",
+            "FinishedAt": "2026-12-23T19:56:56.377116553Z"
+          }
+        },
+        {
+          "trial": 3,
+          "docker_start_s": 0.13033215200000825,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.4462658080000068,
+          "http_s": 1.48104402700001,
+          "ready_s": 1.4823896460000014,
+          "failed_polls": 63,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1.0.1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"images\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "versioned_inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "peer": "b'{\"live\":true}'",
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2975,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:56.564537116Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:56.564537116Z",
+            "FinishedAt": "2026-12-23T19:56:58.808574829Z"
+          }
+        },
+        {
+          "trial": 4,
+          "docker_start_s": 0.130493045999998,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.446899854999998,
+          "http_s": 1.4812399200000073,
+          "ready_s": 1.4825341850000058,
+          "failed_polls": 63,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1.0.1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"images\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "versioned_inference": {
+            "status": 200,
+            "body": "{\"model_name\":\"mnist\",\"model_version\":\"1.0.1\",\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[1.759263515472412,-1.8677648305892944,-2.2387776374816895,-1.7672717571258545,-2.3993887901306152,-1.571811556816101,0.8995124697685242,-2.3943920135498047,1.833762288093567,-0.7926334738731384]}]}"
+          },
+          "peer": "b'{\"live\":true}'",
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3261,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:58.976853008Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:56:58.976853008Z",
+            "FinishedAt": "2026-12-23T19:57:01.201004643Z"
+          }
+        }
+      ],
+      "config": {
+        "Hostname": "",
+        "Domainname": "",
+        "User": "10001:10001",
+        "AttachStdin": false,
+        "AttachStdout": false,
+        "AttachStderr": false,
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHON_VERSION=3.14.5",
+          "PYTHON_SHA256=7e32597b99e5d9a39abed35de4693fa169df3e5850d4c334337ffd6a19a36db6",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "MODEL_NAME=mnist",
+          "MODEL_PATH=/app/artifacts/model.onnx",
+          "OPENBLAS_NUM_THREADS=4",
+          "OMP_NUM_THREADS=4"
+        ],
+        "Cmd": [
+          "python",
+          "-m",
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080"
+        ],
+        "ArgsEscaped": true,
+        "Image": "",
+        "Volumes": null,
+        "WorkingDir": "/app",
+        "Entrypoint": null,
+        "OnBuild": null,
+        "Labels": {
+          "org.opencontainers.image.revision": "9a635752c04e3cc0aa12618ca30afe69381208f6",
+          "org.opencontainers.image.source": "https://github.com/some-1-else/mlops-homeworks",
+          "org.opencontainers.image.version": "1.0.1"
+        }
+      },
+      "architecture": "amd64"
+    },
+    {
+      "label": "rafasss32",
+      "image": "ghcr.io/rafasss32/mnist-oip@sha256:662aca6aff4f8dda388ce37a66ba3407b27fd681c2056f59e57258201da5036d",
+      "registry": {
+        "digest": "sha256:662aca6aff4f8dda388ce37a66ba3407b27fd681c2056f59e57258201da5036d",
+        "manifest": {
+          "schemaVersion": 2,
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "config": {
+            "mediaType": "application/vnd.oci.image.config.v1+json",
+            "digest": "sha256:97ff5cbabca2fdea2255804d3a0d2b479fb855634d74e0f96c90af534f5866ed",
+            "size": 7617
+          },
+          "layers": [
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b",
+              "size": 29929815
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd",
+              "size": 1249871
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964",
+              "size": 12125748
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158",
+              "size": 248
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:adca1875913b581c52e862b0b949a719df72b8e79eb24eeae62c64cc765e470d",
+              "size": 1732383
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:4fe6558b3d2cfb525cb79a08249f8fcc9d24faf01e3a179b8f9d839c3cecde6a",
+              "size": 6135169
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:c5ffa6a5879b11eaf54c365fe4c6a86f5defe1168b27485fd2702ace26617afe",
+              "size": 93
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:ef5573ad12ef0eca7bcf4149e1bf4c1060b160ddfbf1ed19b8a4586ad5ae2c5e",
+              "size": 3866
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:7f98b9fe8d2c7b910da547f5e9b3720b0eb04e6ad34ac2771df4941df21938a2",
+              "size": 22641
+            }
+          ]
+        }
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "docker_start_s": 0.12417422400000078,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.0415872319999977,
+          "http_s": 1.067166659999998,
+          "ready_s": 1.0942202179999896,
+          "failed_polls": 43,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"12\"],\"platform\":\"python-pure\",\"inputs\":[{\"name\":\"Input3\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"Plus214_Output_0\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3603,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:06.671128457Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:06.671128457Z",
+            "FinishedAt": "2026-12-23T19:57:08.142750563Z"
+          }
+        },
+        {
+          "trial": 1,
+          "docker_start_s": 0.12516926600000033,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.139381432999997,
+          "http_s": 1.1588344209999946,
+          "ready_s": 1.1709482060000056,
+          "failed_polls": 48,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"12\"],\"platform\":\"python-pure\",\"inputs\":[{\"name\":\"Input3\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"Plus214_Output_0\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3809,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:08.334777119Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:08.334777119Z",
+            "FinishedAt": "2026-12-23T19:57:09.819520037Z"
+          }
+        },
+        {
+          "trial": 2,
+          "docker_start_s": 0.1234071479999983,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.103897528999994,
+          "http_s": 1.1296605779999993,
+          "ready_s": 1.1437968629999915,
+          "failed_polls": 46,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"12\"],\"platform\":\"python-pure\",\"inputs\":[{\"name\":\"Input3\",\"datatype\":\"FP32\",\"shape\":[-1,1,28,28]}],\"outputs\":[{\"name\":\"Plus214_Output_0\",\"datatype\":\"FP32\",\"shape\":[-1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4007,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:10.002419436Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:10.002419436Z",
+            "FinishedAt": "2026-12-23T19:57:11.454627602Z"
+          }
+        }
+      ],
+      "config": {
+        "Hostname": "",
+        "Domainname": "",
+        "User": "app",
+        "AttachStdin": false,
+        "AttachStdout": false,
+        "AttachStderr": false,
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "MODEL_PATH=/app/model/model.safetensors",
+          "PYTHONUNBUFFERED=1"
+        ],
+        "Cmd": [
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080",
+          "--workers",
+          "4"
+        ],
+        "ArgsEscaped": true,
+        "Image": "",
+        "Volumes": null,
+        "WorkingDir": "/app",
+        "Entrypoint": null,
+        "OnBuild": null,
+        "Labels": null
+      },
+      "architecture": "amd64"
+    },
+    {
+      "label": "tushin",
+      "image": "ghcr.io/tushin-official/mnist-inference-service:latest",
+      "registry": {
+        "digest": "sha256:9b53a1705fdde08721df901cd0043f2c6500e68c2dd6314358102316345c492e",
+        "manifest": {
+          "schemaVersion": 2,
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "config": {
+            "mediaType": "application/vnd.oci.image.config.v1+json",
+            "digest": "sha256:b7c969e9e74839b0c2231bf3f2ac703bffb7bfcf1b6f7be955aff97a27412a1a",
+            "size": 8628
+          },
+          "layers": [
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:929846e0b335939c94080fff8961d8467dceefb8d5a2b8f05a2f6ba970b6ba4d",
+              "size": 30159258
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:38ac439e0436650959a021a85eb6c1f95e2cae9aefa58d704f5460eb70b1e6a2",
+              "size": 3459734
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:191184e97ae7fd80028d58776fd94a847dd2c33c4e720213226a111a81889f21",
+              "size": 14176175
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:d3159e4bd7f4c4d44f675f8c4c9c11d0939d79229820ff98186f57e4ad036424",
+              "size": 269
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:a68849820cc2257063a2610108fafbd404384c55db0a3384ea32d8885c9b9d17",
+              "size": 122
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:a588baf74f2e38ee241b44642b201cbae5734d84a3dec1f34ae7bf6279c3850c",
+              "size": 339
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:aae263a771cf7aac41848ab2248e899bb01f04a69f6342048954ac71468236d0",
+              "size": 35867694
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:8254958948d9a83d08280a7450c84bd18d6659f87d96ad3ec81221c29b0ac766",
+              "size": 2946
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:6b20f1831fde7c3926f88c62873a574561fd6c6d9735fe092d5587558e497bf3",
+              "size": 23895
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:3c01cbbb09717792ac56a2aac4c21165fcce7470c96b9bdf18b53839d165a293",
+              "size": 4851
+            },
+            {
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "digest": "sha256:68c51c7187d261e8c878021a43a903554251aa0cff07dab7bf511bab45d2cfc4",
+              "size": 48148
+            }
+          ]
+        }
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "docker_start_s": 0.12223158199999773,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "Remote end closed connection without response"
+          },
+          "tcp_s": 1.2891089310000012,
+          "http_s": 1.3194651080000028,
+          "ready_s": 1.3206926470000013,
+          "failed_polls": 56,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"Input3\",\"shape\":[1,1,28,28],\"datatype\":\"FP32\"}],\"outputs\":[{\"name\":\"Plus214_Output_0\",\"shape\":[1,10],\"datatype\":\"FP32\"}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4290,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:20.948883491Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:20.948883491Z",
+            "FinishedAt": "2026-12-23T19:57:22.492195591Z"
+          }
+        },
+        {
+          "trial": 1,
+          "docker_start_s": 0.1178905350000008,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.2099079430000046,
+          "http_s": 1.2399149640000076,
+          "ready_s": 1.2410596189999978,
+          "failed_polls": 52,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"Input3\",\"shape\":[1,1,28,28],\"datatype\":\"FP32\"}],\"outputs\":[{\"name\":\"Plus214_Output_0\",\"shape\":[1,10],\"datatype\":\"FP32\"}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4485,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:22.665333905Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:22.665333905Z",
+            "FinishedAt": "2026-12-23T19:57:24.114519237Z"
+          }
+        },
+        {
+          "trial": 2,
+          "docker_start_s": 0.1233480089999972,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.2124754459999991,
+          "http_s": 1.2429271459999995,
+          "ready_s": 1.2441048689999974,
+          "failed_polls": 52,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"Input3\",\"shape\":[1,1,28,28],\"datatype\":\"FP32\"}],\"outputs\":[{\"name\":\"Plus214_Output_0\",\"shape\":[1,10],\"datatype\":\"FP32\"}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4673,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:24.291926185Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:24.291926185Z",
+            "FinishedAt": "2026-12-23T19:57:25.739020119Z"
+          }
+        }
+      ],
+      "config": {
+        "Hostname": "",
+        "Domainname": "",
+        "User": "65532:65532",
+        "AttachStdin": false,
+        "AttachStdout": false,
+        "AttachStderr": false,
+        "ExposedPorts": {
+          "8000/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1"
+        ],
+        "Cmd": [
+          "python",
+          "-m",
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8000"
+        ],
+        "ArgsEscaped": true,
+        "Image": "",
+        "Volumes": null,
+        "WorkingDir": "/srv/mnist",
+        "Entrypoint": null,
+        "OnBuild": null,
+        "Labels": {
+          "org.opencontainers.image.description": "MNIST-12 HTTP inference. Offline load test report: /reports/report.html",
+          "org.opencontainers.image.revision": "ea764683901b1574ef044579610890589c070922",
+          "org.opencontainers.image.source": "https://github.com/Tushin-official/mnist-inference-service"
+        }
+      },
+      "architecture": "amd64"
+    },
+    {
+      "label": "ezzenin",
+      "image": "ghcr.io/ezzenin/mlops-mnist@sha256:2cc2acc03670e424519cc68609f59cd29022c3243c22fd0956d1dbc044ecda50",
+      "registry": {
+        "digest": "sha256:2cc2acc03670e424519cc68609f59cd29022c3243c22fd0956d1dbc044ecda50",
+        "manifest": {
+          "schemaVersion": 2,
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "config": {
+            "mediaType": "application/vnd.docker.container.image.v1+json",
+            "size": 8732,
+            "digest": "sha256:cf0cbf465cee46f13c7a5a37eb07be3ac20e6b455167b48f32f8bc7988c9e06c"
+          },
+          "layers": [
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 29168445,
+              "digest": "sha256:ee1b20daaee18ddff2bb11d871f81ded4e528cbda8ced184d0751025ba1071cd"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 3341485,
+              "digest": "sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 13680166,
+              "digest": "sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 248,
+              "digest": "sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 93,
+              "digest": "sha256:c041ed0a9be1264c09c508b040503f40d754cd5d46e515ce47c2fe69e4d3d934"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 11266,
+              "digest": "sha256:16623412d56f575e58d6569db45ef118466002a34fae60c2548d565a75ed76f1"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 35553411,
+              "digest": "sha256:1473dedd58a97edece298db76dc19cddfb411ca157c3426f44cebc8b9d3d536b"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 2305,
+              "digest": "sha256:f77a8236de3d2fdbed72d4072f06885e6b7dfbe900d3d5a989385a066b42fc49"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 28384,
+              "digest": "sha256:45b17cbe6c52438ed58d80a5b6b38d534f3bb9646b339f9c2d6326ec1aaadae4"
+            },
+            {
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "size": 32,
+              "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+            }
+          ]
+        }
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "docker_start_s": 0.1278230169999972,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.4181790709999973,
+          "http_s": 1.4318284940000012,
+          "ready_s": 1.4336814739999966,
+          "failed_polls": 61,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"image\",\"datatype\":\"FP32\",\"shape\":[1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4925,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:34.144329216Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+              "Status": "starting",
+              "FailingStreak": 0,
+              "Log": []
+            }
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:34.144329216Z",
+            "FinishedAt": "2026-12-23T19:57:36.26494712Z",
+            "Health": {
+              "Status": "unhealthy",
+              "FailingStreak": 0,
+              "Log": []
+            }
+          }
+        },
+        {
+          "trial": 1,
+          "docker_start_s": 0.12363874099997929,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "Remote end closed connection without response"
+          },
+          "tcp_s": 1.4085272789999976,
+          "http_s": 1.421475474999994,
+          "ready_s": 1.4231027109999843,
+          "failed_polls": 61,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"image\",\"datatype\":\"FP32\",\"shape\":[1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 5124,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:36.459463385Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+              "Status": "starting",
+              "FailingStreak": 0,
+              "Log": []
+            }
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:36.459463385Z",
+            "FinishedAt": "2026-12-23T19:57:38.582026343Z",
+            "Health": {
+              "Status": "unhealthy",
+              "FailingStreak": 0,
+              "Log": []
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "docker_start_s": 0.12096880699999701,
+          "limits": {
+            "CpuPeriod": 100000,
+            "CpuQuota": 400000,
+            "Memory": 17179869184
+          },
+          "first_attempt": {
+            "error": "[Errno 104] Connection reset by peer"
+          },
+          "tcp_s": 1.471451418000015,
+          "http_s": 1.480803408000014,
+          "ready_s": 1.481959527000015,
+          "failed_polls": 64,
+          "metadata": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"image\",\"datatype\":\"FP32\",\"shape\":[1,1,28,28]}],\"outputs\":[{\"name\":\"logits\",\"datatype\":\"FP32\",\"shape\":[1,10]}]}"
+          },
+          "model_ready": {
+            "status": 200,
+            "body": "{\"name\":\"mnist\",\"ready\":true}"
+          },
+          "state": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 5321,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:38.764299109Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+              "Status": "starting",
+              "FailingStreak": 0,
+              "Log": []
+            }
+          },
+          "stopped_state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-23T19:57:38.764299109Z",
+            "FinishedAt": "2026-12-23T19:57:40.836370032Z",
+            "Health": {
+              "Status": "unhealthy",
+              "FailingStreak": 0,
+              "Log": []
+            }
+          }
+        }
+      ],
+      "config": {
+        "Hostname": "",
+        "Domainname": "",
+        "User": "10001:10001",
+        "AttachStdin": false,
+        "AttachStdout": false,
+        "AttachStderr": false,
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1"
+        ],
+        "Cmd": [
+          "python",
+          "-m",
+          "uvicorn",
+          "service:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080",
+          "--workers",
+          "2",
+          "--no-access-log"
+        ],
+        "Healthcheck": {
+          "Test": [
+            "CMD",
+            "python",
+            "-c",
+            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v2/health/ready', timeout=1).close()"
+          ],
+          "Interval": 10000000000,
+          "Timeout": 2000000000,
+          "StartPeriod": 5000000000
+        },
+        "ArgsEscaped": true,
+        "Image": "",
+        "Volumes": null,
+        "WorkingDir": "/app",
+        "Entrypoint": null,
+        "OnBuild": null,
+        "Labels": {
+          "org.opencontainers.image.revision": "5ec302315eb884744002d7ec06bf1ad825fa84f4",
+          "org.opencontainers.image.source": "https://github.com/Ezzenin/mlops-mnist"
+        }
+      },
+      "architecture": "amd64"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+INFO:     172.18.0.1:40126 - "GET /v2/health/live HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40138 - "GET /v2/health/ready HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40154 - "GET /v2/models/mnist HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40158 - "GET /v2/models/mnist/ready HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     Started parent process [1]
+INFO:     Started server process [10]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Started server process [9]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.

@@ -2,6 +2,9 @@ name: HW1 published cold start diagnosis
 on:
   push:
     branches: [codex/hw1-cold-start-v2]
+    paths:
+      - scripts/diagnose_hw1_startup.py
+      - .github/workflows/hw1-startup-diagnosis.yml
 permissions:
   contents: read
 jobs:
