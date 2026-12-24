@@ -1,0 +1,327 @@
+{
+  "host": "x86_64",
+  "tag_index": {
+    "digest": "sha256:900db660d060d1ddd3d484f95e8626bda59b85395cc11d77e761fd758ab1d40c",
+    "body": {
+      "schemaVersion": 2,
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "manifests": [
+        {
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "digest": "sha256:786f552be843d7a68da4bcbf5a42c5622ed48243cc4347260f0f2c9b5d312972",
+          "size": 2383,
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          }
+        },
+        {
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "digest": "sha256:7a5d03b8688a80c5604d2d77373e2dab5551a31f436306fc16fad0240c03b7c5",
+          "size": 2383,
+          "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+          }
+        },
+        {
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "digest": "sha256:7ea8980082f45485610efe0aa93e68f2862925bb3d442a1b38dc6dca8fb4503a",
+          "size": 838,
+          "annotations": {
+            "vnd.docker.reference.digest": "sha256:786f552be843d7a68da4bcbf5a42c5622ed48243cc4347260f0f2c9b5d312972",
+            "vnd.docker.reference.type": "attestation-manifest"
+          },
+          "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+          }
+        },
+        {
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "digest": "sha256:fb4d3e0f2e237a55d1ee545aed7d1daffe079f952b31b81d477a48dbaeaffc3e",
+          "size": 838,
+          "annotations": {
+            "vnd.docker.reference.digest": "sha256:7a5d03b8688a80c5604d2d77373e2dab5551a31f436306fc16fad0240c03b7c5",
+            "vnd.docker.reference.type": "attestation-manifest"
+          },
+          "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+          }
+        }
+      ]
+    }
+  },
+  "direct": {
+    "digest": "sha256:786f552be843d7a68da4bcbf5a42c5622ed48243cc4347260f0f2c9b5d312972",
+    "body": {
+      "schemaVersion": 2,
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:1ef5da3c92209d85dc02fd555b594cbaedde378f5108ae83bf539d3ae06cad60",
+        "size": 8269
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970",
+          "size": 29779926
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:dcf23796d1e8ae9b05eee16765fcf83722d2c0fdda9a27d09d25610a7ed9a0a0",
+          "size": 1293322
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:99500e0cbdb98ad73639044dd5113029e40bdab38b4ea5fe594532bb79cbe57f",
+          "size": 12328506
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:b83fa8e4dee39a3198704bc54184a177c88e40a821cb24d55437776d8cfdf85a",
+          "size": 249
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:47e3de52c464efd3b67a063d2e1a4f2a89132ed2b234708684b7349533e9b634",
+          "size": 93
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:b5ab5e95581315d0fd1134a7c093e85f1a7d2922699466440cb32d9cbf775c20",
+          "size": 344
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:1f5d3e15e1d655b1e71a1ad0efa8cc3b19f6cbf07eb30840e64a48b9df656136",
+          "size": 28365703
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9c6b9da05de3bf199bf358a2915e7cef5a437312ce5aac7ad6999f3dfe1f5415",
+          "size": 3222
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7af0870f1987fd05bf8aaadc087ac800368dd02f455cb015f213afa37ef06744",
+          "size": 10896039
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:07e8d8af943aeffd98eb5792e899b0483123b45f4fc560eefc07c1e30b8d17fc",
+          "size": 2112
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:0a82d59d6a6945d458a015ad08e928edcf97ae6e43ed5c08e1aaf782f17ee7d9",
+          "size": 1209
+        }
+      ]
+    }
+  },
+  "same_config_id": "sha256:1ef5da3c92209d85dc02fd555b594cbaedde378f5108ae83bf539d3ae06cad60",
+  "same_rootfs": {
+    "Type": "layers",
+    "Layers": [
+      "sha256:219a998c60509502b47b97f1158067d5dd62640d2d689560d32cfd5594f6bc40",
+      "sha256:8258db9b59a3c0bdb28a9f64841c53636ec5646c60a16867e4e7327b64b69482",
+      "sha256:b86c6a2105b6a72b06d26412cf0384cd2b66262d92491d01ed7f926671bfa267",
+      "sha256:125aadb3053d553a269e3dda1ac4b88a734825c319ac5c4e68c14afb49776906",
+      "sha256:8ae2497fd86b87f1d4f7046012f63db1ff85951d87c92831bde40efedfb9b408",
+      "sha256:842a4bf4fada621a1b9e07eb6d77a3ba74c9093599e4842faba078e7839c605e",
+      "sha256:7ee49c157c894618770d63ae33fb7335df45c6720779ed4e81b3c83f9de3cb9f",
+      "sha256:2f9cc0c83453d9eb55cca9c29366b415642e8f71cda6b970dcec6df0a9fd9ac2",
+      "sha256:f5c46f5e7dfb798769802870688ff9aed7f13745a1f7cf4b816662e1622e40ed",
+      "sha256:5a47516a4767b52c950e79ed589127dcbaccbf8cbb21edb0ced8c179d417c118",
+      "sha256:6e1ffe41051d4152b637f9a613a18504f1002ce6489bedfe94ad12c24c523fdc"
+    ]
+  },
+  "config": {
+    "Hostname": "",
+    "Domainname": "",
+    "User": "10001:10001",
+    "AttachStdin": false,
+    "AttachStdout": false,
+    "AttachStderr": false,
+    "ExposedPorts": {
+      "8080/tcp": {}
+    },
+    "Tty": false,
+    "OpenStdin": false,
+    "StdinOnce": false,
+    "Env": [
+      "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHON_VERSION=3.14.5",
+      "PYTHON_SHA256=7e32597b99e5d9a39abed35de4693fa169df3e5850d4c334337ffd6a19a36db6",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONUNBUFFERED=1",
+      "MODEL_NAME=mnist",
+      "MODEL_PATH=/app/artifacts/model.onnx",
+      "OPENBLAS_NUM_THREADS=4",
+      "OMP_NUM_THREADS=4"
+    ],
+    "Cmd": [
+      "python",
+      "-m",
+      "uvicorn",
+      "app.main:app",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8080"
+    ],
+    "ArgsEscaped": true,
+    "Image": "",
+    "Volumes": null,
+    "WorkingDir": "/app",
+    "Entrypoint": null,
+    "OnBuild": null,
+    "Labels": {
+      "org.opencontainers.image.revision": "9a635752c04e3cc0aa12618ca30afe69381208f6",
+      "org.opencontainers.image.source": "https://github.com/some-1-else/mlops-homeworks",
+      "org.opencontainers.image.version": "1.0.1"
+    }
+  },
+  "ready_seconds": 2.878836468000003,
+  "http": {
+    "/v2/health/live": {
+      "status": 200,
+      "body": {
+        "live": true
+      }
+    },
+    "/v2/health/ready": {
+      "status": 200,
+      "body": {
+        "live": true
+      }
+    },
+    "/v2": {
+      "status": 200,
+      "body": {
+        "name": "mnist-reference-server",
+        "version": "1.0",
+        "extensions": []
+      }
+    },
+    "/v2/models/mnist": {
+      "status": 200,
+      "body": {
+        "name": "mnist",
+        "versions": [
+          "1.0.1"
+        ],
+        "platform": "onnx_onnxv1",
+        "inputs": [
+          {
+            "name": "images",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              1,
+              28,
+              28
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "/v2/models/mnist/versions/1.0.1": {
+      "status": 200,
+      "body": {
+        "name": "mnist",
+        "versions": [
+          "1.0.1"
+        ],
+        "platform": "onnx_onnxv1",
+        "inputs": [
+          {
+            "name": "images",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              1,
+              28,
+              28
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              10
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "inference": {
+    "model_name": "mnist",
+    "model_version": "1.0.1",
+    "outputs": [
+      {
+        "name": "logits",
+        "datatype": "FP32",
+        "shape": [
+          1,
+          10
+        ],
+        "data": [
+          1.759263515472412,
+          -1.8677648305892944,
+          -2.2387776374816895,
+          -1.7672717571258545,
+          -2.3993887901306152,
+          -1.571811556816101,
+          0.8995124697685242,
+          -2.3943920135498047,
+          1.833762288093567,
+          -0.7926334738731384
+        ]
+      }
+    ]
+  },
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 2244,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-24T08:25:39.332486797Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "stopped_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-24T08:25:39.332486797Z",
+    "FinishedAt": "2026-12-24T08:25:42.525441663Z"
+  }
+}
