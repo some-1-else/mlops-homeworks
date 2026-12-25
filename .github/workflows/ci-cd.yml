@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  RELEASE_MODEL_VERSION: '1.0.1'
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -37,7 +40,7 @@ jobs:
           version=1
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo 'Expected vMAJOR.MINOR.PATCH'; exit 1; }
-            version="${GITHUB_REF_NAME#v}"
+            version="$RELEASE_MODEL_VERSION"
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Build container
@@ -57,7 +60,7 @@ jobs:
           TEST_BASE_URL=http://127.0.0.1:18080 TEST_MODEL_VERSION="$VERSION" python -m unittest discover -s tests -p test_http.py -v
 
   publish:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.event.repository.private == true
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -105,7 +108,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
-            MODEL_VERSION=${{ steps.release.outputs.version }}
+            MODEL_VERSION=${{ env.RELEASE_MODEL_VERSION }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
@@ -127,7 +130,7 @@ jobs:
         env:
           IMAGE: ${{ steps.release.outputs.image }}
           DIGEST: ${{ steps.build.outputs.digest }}
-          VERSION: ${{ steps.release.outputs.version }}
+          VERSION: ${{ env.RELEASE_MODEL_VERSION }}
         run: |
           set -euo pipefail
           python3 -m pip install -r requirements-runtime.txt
