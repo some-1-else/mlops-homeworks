@@ -6,3 +6,5 @@
 !artifacts/model.onnx
 !docs/
 !docs/model_provenance.md
+**/__pycache__
+**/*.pyc
